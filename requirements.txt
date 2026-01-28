@@ -4,4 +4,4 @@ uvicorn[standard]==0.33.0
 # Requirements for uploading and handling files using FastAPI
 python-multipart==0.0.19
 # Requirements for loading environment variables from .env file
-python-dotenv==1.2.1
+python-dotenv==1.0.1
