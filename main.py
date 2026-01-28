@@ -1,11 +1,6 @@
 from fastapi import FastAPI
+from routes import base
 
 app = FastAPI() # take an object of FastAPI class
 
-@app.get("/welcome")  # decorator to tell FastAPI that the function is to be registered as welcome
-
-def welcome():
-    return{
-        "message": "Hello, World! Welcome to Mini_RAG application."
-    }
-
+app.include_router(base.base_router)  # include the base router
