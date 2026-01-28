@@ -17,3 +17,9 @@ $ conda create -n mini-RaG-APP python=3.8
 ```bash
 $ conda activate mini-RaG-APP 
 ```
+
+### (Optional) Setup your command Line interface for better readability
+
+```bash
+export PSI="\[\033[01;32m\]u@\h:\w\n\[\033[00m\]\$ "
+```
