@@ -1,0 +1,5 @@
+# Requirements for the FastAPI web application
+fastapi==0.124.0
+uvicorn[standard]==0.33.0
+# Requirements for uploading and handling files using FastAPI
+python-multipart==0.0.19
