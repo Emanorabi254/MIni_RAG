@@ -16,7 +16,7 @@ class DataController(BaseController): # Here we put BaseController as parent cla
         
         # Validate file size
 
-        if file.size > self.app_settings.FILE_ALLOWED_SIZE * self.Scaled_Size:  
+        if file.size > self.app_settings.FILE_MAX_SIZE * self.Scaled_Size:  
             return False , ResponseSignals.FILE_SIZE_EXCEEDED.value
         
         return True , ResponseSignals.FILE_VALIDATION_SUCCESS.value
