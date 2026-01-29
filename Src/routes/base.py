@@ -1,4 +1,4 @@
-from fastapi import FastAPI , APIRouter
+from fastapi import FastAPI , APIRouter , Depends
 import os
 from helpers.config import get_settings
 
@@ -8,9 +8,9 @@ base_router =APIRouter(
 )
 
 @base_router.get("/")
-def welcome():
+def welcome(APP_Settings=Depends(get_settings)):
     
-    APP_Settings = get_settings() # Get settings instance
+    #APP_Settings = get_settings() # Get settings instance
    
     app_name = APP_Settings.APP_NAME
     app_version = APP_Settings.APP_VERSION
