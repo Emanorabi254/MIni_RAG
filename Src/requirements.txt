@@ -5,3 +5,5 @@ uvicorn[standard]==0.33.0
 python-multipart==0.0.19
 # Requirements for loading environment variables from .env file
 python-dotenv==1.0.1
+# Requirements for handling configurations from the .env file
+pydantic-settings==2.8.1
