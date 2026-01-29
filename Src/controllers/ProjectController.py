@@ -5,7 +5,7 @@ from models import ResponseSignals
 import os
 
 class ProjectController(BaseController):
-    def __init__():
+    def __init__(self):
         super().__init__()
 
     def get_project_path(self, project_id: str) -> str:    # What's constant is that all files will be stored in assets/files/ directory and the variable part is the project_id so we can make this constant path in the BaseController to be used by all controllers
