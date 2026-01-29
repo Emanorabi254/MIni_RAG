@@ -1,8 +1,10 @@
 from fastapi import FastAPI, APIRouter, Depends , UploadFile , status # status here as enum that will contain all the status code
 import os
 from helpers.config import settings, get_settings
-from controllers import DataController
+from controllers import DataController , ProjectController
 from fastapi.responses import JSONResponse # to send custom json response using FastAPI status codes
+import aiofiles
+from models import ResponseSignals
 
 data_router = APIRouter(
     prefix = "/api_v1/data",
@@ -29,3 +31,21 @@ async def upload_file(project_id : str, file : UploadFile,
                "signal" : result_signal
            }
        )
+    
+    # If the file is valid, proceed to save it using ProjectController
+    project_dir_path =ProjectController().get_project_path(project_id = project_id)
+    file_path = os.path.join(
+        project_dir_path,
+        file.filename
+    )
+    # Save the uploaded file asynchronously using aiofiles
+    async with aiofiles.open(file_path, "wb") as f: # Open the file in write-binary mode so that it can handle all file types video , image , pdf , text , etc
+        while chunk := await file.read(APP_settings.FILE_DEFAULT_CHUNK_SIZE):  # Read the file in chunks
+            await f.write(chunk)  # Write the content to the destination file
+
+    # Need to return a signal
+    return JSONResponse(
+        content ={
+            "signal" : ResponseSignals.FILE_UPLOADED_SUCCESSFULLY.value
+        }
+    )
