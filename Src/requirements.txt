@@ -7,3 +7,5 @@ python-multipart==0.0.19
 python-dotenv==1.0.1
 # Requirements for handling configurations from the .env file
 pydantic-settings==2.8.1
+# Requirements for dealing with file chunk by chunk
+aiofiles== 23.2.1
