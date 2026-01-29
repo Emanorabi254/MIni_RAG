@@ -6,8 +6,7 @@ class settings(BaseSettings):
     APP_VERSION : str
     OPENAI_API_KEY : str
 
-    class config:
-        env_file = ".env" # The path of .env file 
+    model_config = SettingsConfigDict(env_file = ".env") # The path of .env file  to help pydantic load the variables
 
 def get_settings():
     return settings() # Returns an instance of the settings class
