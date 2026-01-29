@@ -11,11 +11,11 @@ class DataController(BaseController): # Here we put BaseController as parent cla
 
         # Validate file type
         if file.content_type not in self.app_settings.FILE_ALLOWED_TYPES:
-            return False , "file type not supported"
+            return False 
         
         # Validate file size
 
         if file.size > self.app_settings.FILE_ALLOWED_SIZE * self.Scaled_Size:  
-            return False , "file size exceeds the limit"
+            return False 
         
-        return True , "Successfully validated the file"
+        return True 
