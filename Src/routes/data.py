@@ -20,8 +20,8 @@ async def upload_file(project_id : str, file : UploadFile,
     # validating its type and size based on APP_settings.FILE_ALLOWED_TYPES and APP_settings.FILE_ALLOWED_SIZE
     # As it's a logic , It should be implemented in the controller directory and here we just call that function
 
-    # Create an instance of DataController to use its methods
-    is_valid, result_signal =DataController().validate_uploaded_file(file = file)
+    data_controller = DataController() # Create an instance of DataController to use its methods
+    is_valid, result_signal = data_controller.validate_uploaded_file(file = file)
 
     if not is_valid:
         # Return a JSON response indicating failure with appropriate status code
@@ -34,10 +34,12 @@ async def upload_file(project_id : str, file : UploadFile,
     
     # If the file is valid, proceed to save it using ProjectController
     project_dir_path =ProjectController().get_project_path(project_id = project_id)
-    file_path = os.path.join(
-        project_dir_path,
-        file.filename
+    file_path = data_controller.generate_unique_filename(
+        origin_file_name= file.filename,
+        project_id= project_id
     )
+   
+   
     # Save the uploaded file asynchronously using aiofiles
     async with aiofiles.open(file_path, "wb") as f: # Open the file in write-binary mode so that it can handle all file types video , image , pdf , text , etc
         while chunk := await file.read(APP_settings.FILE_DEFAULT_CHUNK_SIZE):  # Read the file in chunks
