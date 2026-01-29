@@ -6,8 +6,8 @@ class settings(BaseSettings):
     APP_VERSION : str
     OPENAI_API_KEY : str
     # for dealing with file uploads    
-    FILE_ALLOWED_TYPES = list
-    FILE_ALLOWED_SIZE = int
+    FILE_ALLOWED_TYPES : list
+    FILE_ALLOWED_SIZE : int
 
     model_config = SettingsConfigDict(env_file = ".env") # The path of .env file  to help pydantic load the variables
 
