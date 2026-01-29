@@ -5,6 +5,9 @@ from controllers import DataController , ProjectController
 from fastapi.responses import JSONResponse # to send custom json response using FastAPI status codes
 import aiofiles
 from models import ResponseSignals
+import logging
+
+logger = logging.getLogger("uvicorn.error")
 
 data_router = APIRouter(
     prefix = "/api_v1/data",
@@ -41,10 +44,18 @@ async def upload_file(project_id : str, file : UploadFile,
    
    
     # Save the uploaded file asynchronously using aiofiles
-    async with aiofiles.open(file_path, "wb") as f: # Open the file in write-binary mode so that it can handle all file types video , image , pdf , text , etc
-        while chunk := await file.read(APP_settings.FILE_DEFAULT_CHUNK_SIZE):  # Read the file in chunks
-            await f.write(chunk)  # Write the content to the destination file
-
+    try:
+        async with aiofiles.open(file_path, "wb") as f: # Open the file in write-binary mode so that it can handle all file types video , image , pdf , text , etc
+            while chunk := await file.read(APP_settings.FILE_DEFAULT_CHUNK_SIZE):  # Read the file in chunks
+                await f.write(chunk)  # Write the content to the destination file
+    except Exception as e:
+        logger.error(f"Error while Uploading file: {e}")
+        return JSONResponse(
+            status_code = status.HTTP_500_INTERNAL_SERVER_ERROR,
+            content = {
+                "signal" : ResponseSignals.FILE_UPLOADED_FAILED.value,
+            }
+        )
     # Need to return a signal
     return JSONResponse(
         content ={
