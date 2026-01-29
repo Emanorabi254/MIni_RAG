@@ -18,6 +18,9 @@ async def upload_file(project_id : str, file : UploadFile,
     # As it's a logic , It should be implemented in the controller directory and here we just call that function
 
     # Create an instance of DataController to use its methods
-    is_valid =DataController().validate_uploaded_file(file = file)
+    is_valid, result_signal =DataController().validate_uploaded_file(file = file)
 
-    return is_valid
+    return {
+        "is_valid": is_valid,
+        "result_signal": result_signal
+        }
